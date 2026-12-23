@@ -64,3 +64,13 @@ To connect the CD workflow to Render:
 
 ## Important
 This project uses sample records only. Do not enter confidential company, employee, supplier, or production information.
+
+## Feature Development
+
+This branch is used to develop and improve inspection record
+management features before submitting changes to the dev branch.
+
+Planned improvements:
+- Improve inspection record management.
+- Enhance inspection result tracking.
+- Prepare changes for review and testing.
