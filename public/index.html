@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L&T | Quality Inspection</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">L&amp;T</div>
+    <div>
+      <p class="eyebrow">SAMPLE OPERATIONS APPLICATION</p>
+      <h1>Quality Inspection</h1>
+    </div>
+    <span class="environment">DEMO</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">QUALITY ASSURANCE</p>
+        <h2>Inspection Register</h2>
+        <p class="muted">Record product inspections and review previously submitted results.</p>
+      </div>
+      <div class="summary-card">
+        <span class="muted">Total inspections</span>
+        <strong id="totalCount">0</strong>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div>
+          <h3>New inspection</h3>
+          <p class="muted">Enter the inspection details below.</p>
+        </div>
+      </div>
+      <form id="inspectionForm">
+        <div class="form-grid">
+          <label>Product ID
+            <input id="productId" name="productId" maxlength="40" placeholder="e.g. LNT-COMP-001" required>
+          </label>
+          <label>Inspector name
+            <input id="inspectorName" name="inspectorName" maxlength="80" placeholder="Enter inspector name" required>
+          </label>
+          <label>Inspection result
+            <select id="result" name="result" required>
+              <option value="">Select result</option>
+              <option value="PASS">PASS</option>
+              <option value="FAIL">FAIL</option>
+            </select>
+          </label>
+          <label>Remarks <span class="optional">(optional)</span>
+            <input id="remarks" name="remarks" maxlength="300" placeholder="Add a short note">
+          </label>
+        </div>
+        <div class="form-footer">
+          <p id="message" class="message" role="status" aria-live="polite"></p>
+          <button type="submit" id="submitButton">Save inspection</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading records-heading">
+        <div>
+          <h3>Inspection records</h3>
+          <p class="muted">Records are stored in the SQLite database.</p>
+        </div>
+        <button class="secondary-button" id="refreshButton" type="button">Refresh records</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Inspection ID</th>
+              <th>Product ID</th>
+              <th>Inspector</th>
+              <th>Result</th>
+              <th>Remarks</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody id="recordsBody">
+            <tr><td colspan="6" class="empty">Loading inspection records…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <footer>Training sample only · L&amp;T-inspired demonstration application</footer>
+  </main>
+</body>
+</html>

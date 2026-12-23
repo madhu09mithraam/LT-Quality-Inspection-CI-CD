@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: lt-quality-inspection
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_PATH
+        value: ./data/quality-inspections.db
